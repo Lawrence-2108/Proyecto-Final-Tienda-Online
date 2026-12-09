@@ -6,12 +6,12 @@ Tienda en línea con panel de administración. Backend en Node.js + Express con 
 
 ## Integrantes y división del trabajo
 
-| Integrante | Área | Qué desarrolló |
-|---|---|---|
-| Law | Autenticación y usuarios | Modelo Usuario, registro, login, JWT, roles, middlewares de autenticación y rol; pantallas de registro e inicio de sesión |
-| Davisito | Productos y catálogo | Modelo Producto, CRUD de productos con foto, búsqueda y filtro por categoría; pantallas de catálogo y detalle |
-| Loadi | Carrito y pedidos | Modelo Pedido, creación de pedidos con descuento de stock, historial del cliente; pantallas de carrito y mis pedidos |
-| Gregory | Panel de administración y documentación | Panel de admin (productos con foto y estado de pedidos), rutas de pedidos del admin, script de siembra (seed), README e informe |
+| Integrante | Matrícula | Área | Qué desarrolló |
+|---|---|---|---|
+| Law | *(pendiente)* | Autenticación y usuarios | Modelo Usuario, registro, login, JWT, roles, middlewares de autenticación y rol; pantallas de registro e inicio de sesión |
+| David Cruz Sánchez (Davisito) | 2024-1873 | Productos y catálogo | Modelo Producto, CRUD de productos con foto, búsqueda y filtro por categoría; pantallas de catálogo y detalle |
+| Loadi | *(pendiente)* | Carrito y pedidos | Modelo Pedido, creación de pedidos con descuento de stock, historial del cliente; pantallas de carrito y mis pedidos |
+| Gregory Mota | 202010990 | Panel de administración y documentación | Panel de admin (productos con foto y estado de pedidos), rutas de pedidos del admin, script de siembra (seed), README e informe |
 
 ## Requisitos
 
