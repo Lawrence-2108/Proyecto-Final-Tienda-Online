@@ -1,0 +1,26 @@
+main.panel{max-width:1200px;margin:36px auto;padding:28px}
+.panel section{margin-top:34px}
+.panel h2{margin:0 0 14px}
+.formulario{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;border:1px solid #dde4ee;border-radius:14px;padding:6px 20px 20px}
+.formulario .completo{grid-column:1/-1}
+.formulario label{margin-top:12px}
+.formulario textarea{width:100%;min-height:90px;padding:13px;border:1px solid #aab8cb;border-radius:8px;font:inherit;resize:vertical}
+.formulario .acciones{grid-column:1/-1;display:flex;gap:10px;margin-top:16px}
+.formulario .acciones button{width:auto;margin:0}
+.vista-previa{display:flex;align-items:center;gap:12px;margin-top:10px;min-height:64px;color:#5b6b84;font-size:.9rem}
+.vista-previa img{width:86px;height:64px;object-fit:cover;border-radius:8px;background:#eef2f7}
+.secundario{background:#e3e9f2;color:#17243b}
+.peligro{background:#a22626}
+.tabla{overflow-x:auto;border:1px solid #dde4ee;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #eef2f7;vertical-align:middle}
+th{background:#f5f7fb;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:#5b6b84}
+tr:last-child td{border-bottom:0}
+td img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#eef2f7;display:block}
+td .botones{display:flex;gap:8px}
+td button{padding:8px 12px;font-size:.9rem}
+td ul{margin:0;padding-left:18px}
+td select{padding:8px}
+.estado-pendiente{color:#9a6a00}.estado-enviado{color:#2359b8}.estado-entregado{color:#17653b}
+@media(max-width:720px){.formulario{grid-template-columns:1fr}main.panel{margin:20px 12px;padding:20px}}
+.vacio{color:#5b6b84;text-align:center;padding:24px 0}
