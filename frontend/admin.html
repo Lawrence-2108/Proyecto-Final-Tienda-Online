@@ -1,1 +1,15 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administración | Tienda</title><link rel="stylesheet" href="css/auth.css"></head><body><header><strong>Tienda Online</strong><nav aria-label="Menú"></nav></header><main><h1>Administración</h1><p id="bienvenida"></p><p>Pantalla de prueba. El contenido final lo integra el equipo.</p><p id="mensaje" role="status"></p></main><script src="js/auth.js"></script><script>(async()=>{const u=await protegerPagina('admin');if(!u)return;mostrarMenu(u);document.querySelector('#bienvenida').textContent='Hola, '+u.nombre;try{document.querySelector('#mensaje').textContent=(await peticion('/prueba/admin')).mensaje;}catch(e){document.querySelector('#mensaje').textContent=e.message;}})();</script></body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administración | Tienda</title><link rel="stylesheet" href="css/auth.css"><link rel="stylesheet" href="css/admin.css"></head><body><header><strong>Tienda Online</strong><nav aria-label="Menú"></nav></header>
+<main class="panel"><h1>Panel de administración</h1><p id="bienvenida"></p><p id="mensaje" role="status"></p>
+<section aria-labelledby="t-form"><h2 id="t-form">Nuevo producto</h2>
+<form id="form-producto" class="formulario" novalidate>
+<div><label for="nombre">Nombre</label><input id="nombre" name="nombre" required maxlength="120"></div>
+<div><label for="categoria">Categoría</label><input id="categoria" name="categoria" list="lista-categorias" required maxlength="60"><datalist id="lista-categorias"></datalist></div>
+<div><label for="precio">Precio (RD$)</label><input id="precio" name="precio" type="number" min="0.01" step="0.01" required></div>
+<div><label for="stock">Stock</label><input id="stock" name="stock" type="number" min="0" step="1" required></div>
+<div class="completo"><label for="descripcion">Descripción</label><textarea id="descripcion" name="descripcion" required maxlength="1000"></textarea></div>
+<div class="completo"><label for="imagen">Foto del producto (URL de la imagen)</label><input id="imagen" name="imagen" required placeholder="https://... o img/productos/mouse.svg"><div class="vista-previa" id="vista-previa">Escribe la URL para ver la foto.</div></div>
+<div class="acciones"><button id="guardar">Crear producto</button><button type="button" id="cancelar" class="secundario" hidden>Cancelar edición</button></div>
+</form></section>
+<section aria-labelledby="t-productos"><h2 id="t-productos">Productos</h2><div class="tabla"><table><thead><tr><th>Foto</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="tabla-productos"></tbody></table></div></section>
+<section aria-labelledby="t-pedidos"><h2 id="t-pedidos">Pedidos</h2><div class="tabla"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Productos</th><th>Total</th><th>Estado</th></tr></thead><tbody id="tabla-pedidos"></tbody></table></div></section>
+</main><script src="js/auth.js"></script><script src="js/admin.js"></script></body></html>
