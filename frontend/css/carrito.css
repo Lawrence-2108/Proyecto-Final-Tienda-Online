@@ -1,0 +1,6 @@
+.linea{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:.75rem 0;border-bottom:1px solid #ccc}
+.linea img{width:64px;height:64px;object-fit:cover}
+.linea span{flex:1;min-width:10rem}
+.linea input{width:5rem}
+.total{font-size:1.25rem;font-weight:700;text-align:right}
+.pedido{border:1px solid #ccc;border-radius:6px;padding:1rem;margin-bottom:1rem}
