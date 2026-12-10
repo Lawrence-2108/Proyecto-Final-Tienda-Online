@@ -1,0 +1,11 @@
+const router=require('express').Router();
+const c=require('../controllers/productoController');
+const autenticar=require('../middlewares/authMiddleware');
+const permitirRol=require('../middlewares/roleMiddleware');
+router.get('/',c.listar);
+router.get('/categorias',c.categorias);
+router.get('/:id',c.detalle);
+router.post('/',autenticar,permitirRol('admin'),c.crear);
+router.put('/:id',autenticar,permitirRol('admin'),c.actualizar);
+router.delete('/:id',autenticar,permitirRol('admin'),c.eliminar);
+module.exports=router;
