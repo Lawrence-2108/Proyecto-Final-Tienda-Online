@@ -1,0 +1,61 @@
+name: Pruebas de tienda
+on:
+  push:
+    branches: [integracion-equipo]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports:
+          - 27017:27017
+    env:
+      MONGODB_URI: mongodb://127.0.0.1:27017/tienda_ci
+      JWT_SECRET: clave-exclusiva-de-pruebas-ci-no-produccion-123456
+      PORT: 3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+        working-directory: backend
+      - run: npm run seed
+        working-directory: backend
+      - run: |
+          node backend/app.js > /tmp/tienda.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:3000/productos && break; sleep 2; done
+          node <<'JS'
+          const assert=require('node:assert/strict');
+          async function req(path,method='GET',body,token){const r=await fetch('http://localhost:3000'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});return {status:r.status,data:await r.json()};}
+          (async()=>{
+          const reg=await req('/auth/registro','POST',{nombre:'Prueba CI',email:'ci@tienda.test',password:'test1234',rol:'admin'});assert.equal(reg.status,201);assert.equal(reg.data.usuario.rol,'cliente');
+          const dup=await req('/auth/registro','POST',{nombre:'Prueba CI',email:'ci@tienda.test',password:'test1234'});assert.equal(dup.status,409);
+          const login=await req('/auth/login','POST',{email:'ci@tienda.test',password:'test1234'});assert.equal(login.status,200);const t=login.data.token;assert.ok(t);
+          assert.equal((await req('/auth/login','POST',{email:'ci@tienda.test',password:'incorrecta'})).status,401);
+          assert.equal((await req('/auth/perfil')).status,401);
+          assert.equal((await req('/auth/perfil','GET',undefined,t)).status,200);
+          assert.equal((await req('/pedidos','GET',undefined,t)).status,403);
+          const admin=await req('/auth/login','POST',{email:'admin@tienda.com',password:'admin123'});assert.equal(admin.status,200);
+          const productos=await req('/productos');assert.equal(productos.status,200);assert.ok(productos.data.length>=6);
+          const p=productos.data[0];const pedido=await req('/pedidos','POST',{items:[{producto:p._id,cantidad:1,precio:0}]},t);assert.equal(pedido.status,201);assert.equal(pedido.data.total,p.precio);
+          const stock=await req('/productos/'+p._id);assert.equal(stock.data.stock,p.stock-1);
+          const historial=await req('/pedidos/mis-pedidos','GET',undefined,t);assert.equal(historial.status,200);assert.ok(historial.data.some(x=>x._id===pedido.data._id));
+          const estado=await req('/pedidos/'+pedido.data._id+'/estado','PUT',{estado:'enviado'},admin.data.token);assert.equal(estado.status,200);
+          console.log('Pruebas HTTP con MongoDB aprobadas');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - run: npx --yes --package=playwright -c 'playwright install --with-deps chromium'
+      - run: |
+          node backend/app.js > /tmp/browser-tienda.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:3000/ && break; sleep 2; done
+          npx --yes playwright screenshot --wait-for-selector '#productos .tarjeta' http://localhost:3000/ catalogo.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencia-navegador
+          path: catalogo.png

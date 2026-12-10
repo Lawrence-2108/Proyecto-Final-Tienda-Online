@@ -7,6 +7,7 @@ const autenticar=require('./middlewares/authMiddleware');
 const permitirRol=require('./middlewares/roleMiddleware');
 app.use(express.json());
 app.use('/auth',require('./routes/authRoutes'));
+app.use('/productos',require('./routes/productoRoutes'));
 app.get('/prueba/admin',autenticar,permitirRol('admin'),(req,res)=>res.json({mensaje:'Acceso de administrador autorizado.'}));
 app.get('/prueba/cliente',autenticar,permitirRol('cliente'),(req,res)=>res.json({mensaje:'Acceso de cliente autorizado.'}));
 app.use(express.static(path.join(__dirname,'../frontend')));

@@ -1,5 +1,5 @@
 const CLAVE_CARRITO = 'carrito';
-const leerCarrito = () => JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || [];
+const leerCarrito = () => {try {const c=JSON.parse(localStorage.getItem(CLAVE_CARRITO));return Array.isArray(c)?c:[];}catch(e){return [];}};
 const guardarCarrito = c => localStorage.setItem(CLAVE_CARRITO, JSON.stringify(c));
 const dinero = n => 'RD$ ' + Number(n).toFixed(2);
 
@@ -99,11 +99,6 @@ async function pintarPedidos() {
   const usuario = await protegerPagina('cliente');
   if (!usuario) return;
   mostrarMenu(usuario);
-  for (const [texto, url] of [['Carrito', 'carrito.html'], ['Mis pedidos', 'mis-pedidos.html']]) {
-    const a = crear('a', texto);
-    a.href = url;
-    document.querySelector('nav').prepend(a);
-  }
   if (pagina === 'carrito') pintarCarrito();
   else pintarPedidos();
 })();
